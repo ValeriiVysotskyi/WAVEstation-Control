@@ -24,4 +24,11 @@ export class BleManager {
     // Target command execution latency < 1000ms
     console.log(`Port ${port} switched to ${enabled ? 'ON' : 'OFF'}`);
   }
+
+  async setVoltageCutoff(minV: number, maxV: number): Promise<void> {
+    if (maxV > 280 || minV < 160) {
+      throw new Error('Voltage threshold out of safe hardware range');
+    }
+    console.log(`Grid protection configured: ${minV}V - ${maxV}V`);
+  }
 }
