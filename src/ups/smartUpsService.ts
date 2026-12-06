@@ -10,4 +10,12 @@ export class SmartUpsService {
   parseOperatorSchedule(rawData: OutageWindow[], queue: string): OutageWindow[] {
     return rawData.filter((slot) => slot.queue === queue);
   }
+
+  cacheScheduleFor48Hours(windows: OutageWindow[]): void {
+    const horizonMs = 48 * 60 * 60 * 1000;
+    const now = Date.now();
+    this.cachedSchedule = windows.filter(
+      (w) => new Date(w.startIso).getTime() - now <= horizonMs
+    );
+  }
 }
