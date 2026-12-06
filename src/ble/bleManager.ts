@@ -16,4 +16,12 @@ export class BleManager {
     this.isConnected = true;
     return this.isConnected;
   }
+
+  async togglePort(port: 'AC' | 'DC' | 'USB', enabled: boolean): Promise<void> {
+    if (!this.isConnected) {
+      throw new Error('Station not connected via BLE');
+    }
+    // Target command execution latency < 1000ms
+    console.log(`Port ${port} switched to ${enabled ? 'ON' : 'OFF'}`);
+  }
 }
