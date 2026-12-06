@@ -18,4 +18,8 @@ export class SmartUpsService {
       (w) => new Date(w.startIso).getTime() - now <= horizonMs
     );
   }
+
+  shouldTriggerPreCharge(currentSoC: number, targetSoC = 90): boolean {
+    return this.cachedSchedule.length > 0 && currentSoC < targetSoC;
+  }
 }
