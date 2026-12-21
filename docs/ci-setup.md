@@ -1,0 +1,1 @@
+# CI Setup for WAVEstation Control
